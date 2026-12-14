@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>x7coowme</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:#0b2a33;
+ background:linear-gradient(#6ec1ff,#cdeeff 55%,#c8eeb0) fixed;transition:.8s}
+body.night{background:linear-gradient(#050a24,#1b2a5e 60%,#2a4a6a) fixed;color:#eaf3ff}
+#scene{position:fixed;inset:0;transition:filter .8s;z-index:0}
+body.night #scene{filter:brightness(.4) saturate(.8)}
+.sun{position:fixed;top:7vh;right:10vw;width:70px;height:70px;border-radius:50%;
+ background:#fff3a0;box-shadow:0 0 60px 25px #ffe86b;transition:.8s;z-index:0}
+body.night .sun{background:#f4f6ff;box-shadow:0 0 40px 12px #b9c8ff,inset -14px -6px 0 #cfd8ff}
+#stars{position:fixed;inset:0;opacity:0;transition:opacity .8s;z-index:0;
+ background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),
+ radial-gradient(2px 2px at 90px 80px,#fff,transparent),
+ radial-gradient(1.5px 1.5px at 160px 40px,#fff,transparent),
+ radial-gradient(2px 2px at 60px 140px,#fff,transparent),
+ radial-gradient(1.5px 1.5px at 130px 120px,#fff,transparent);
+ background-size:200px 180px}
+body.night #stars{opacity:1}
+.cloud{position:fixed;font-size:60px;animation:suz 40s linear infinite}
+@keyframes suz{from{left:-20vw}to{left:110vw}}
+.m{position:fixed;bottom:22vh;clip-path:polygon(50% 0,100% 100%,0 100%);
+ background:linear-gradient(#fff 0 15%,#6f8fa8 15%,#4c6a85)}
+.hill{position:fixed;bottom:-12vh;width:140vw;height:40vh;border-radius:50% 50% 0 0}
+.trees{position:fixed;bottom:2vh;width:100%;display:flex;justify-content:space-around;font-size:46px}
+.wrap{position:relative;z-index:2;max-width:520px;margin:auto;padding:16px 16px 90px}
+.glass,button,input{background:rgba(255,255,255,.28);
+ backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);
+ border:1px solid rgba(255,255,255,.7);border-radius:22px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 28px rgba(0,60,80,.2);
+ color:inherit;font-size:16px;outline:none}
+body.night .glass,body.night button,body.night input{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+button,input{padding:12px 20px;margin:4px}
+button{transition:transform .15s;cursor:pointer}
+button:active{transform:scale(.92)}
+.glass{padding:16px;margin-top:14px;text-align:center}
+#tabs{display:flex;flex-wrap:wrap;justify-content:center}
+#tabs button{width:48px;height:48px;padding:0;font-weight:700;font-size:17px;border-radius:50%}
+#tabs button.on{background:rgba(255,255,255,.7);color:#0b2a33}
+.grid3,.grid4{display:grid;gap:6px;margin:auto;max-width:300px}
+.grid3{grid-template-columns:repeat(3,1fr)}
+.grid4{grid-template-columns:repeat(4,1fr)}
+.cell{height:70px;font-size:30px;margin:0;padding:0}
+h1,h2{text-align:center;margin:8px 0}
+.ad{overflow:hidden;white-space:nowrap;padding:10px 0;margin-top:10px;border-radius:18px}
+.ad span{display:inline-block;padding-left:100%;animation:yur 14s linear infinite;font-weight:700}
+@keyframes yur{to{transform:translateX(-100%)}}
+#mode{position:fixed;top:12px;left:12px;z-index:5;width:50px;height:50px;padding:0;font-size:24px;border-radius:50%}
+.foot{position:fixed;bottom:0;left:0;right:0;z-index:3;text-align:center;padding:10px;font-size:14px;
+ border-radius:20px 20px 0 0;margin:0 8px}
+#bimg{width:100%;max-width:260px;height:220px;object-fit:cover;border-radius:18px;
+ background:rgba(255,255,255,.3);margin-bottom:8px}
+.opt{display:block;width:100%;margin:6px 0}
+</style>
+</head>
+<body>
+<button id="mode" onclick="kt()">🌙</button>
+<div id="stars"></div>
+<div id="scene">
+ <div class="sun"></div>
+ <div class="cloud" style="top:12vh">☁️</div>
+ <div class="cloud" style="top:24vh;animation-duration:60s">☁️</div>
+ <div class="m" style="left:-5vw;width:60vw;height:38vh"></div>
+ <div class="m" style="left:35vw;width:70vw;height:45vh"></div>
+ <div class="hill" style="left:-30vw;background:linear-gradient(#7ccf5a,#3f9e3a)"></div>
+ <div class="hill" style="left:10vw;bottom:-18vh;background:linear-gradient(#5cb84a,#2f8a35)"></div>
+ <div class="trees"><span>🌲</span><span>🌳</span><span>🌲</span><span>🌳</span><span>🌲</span></div>
+</div>
+
+<div class="wrap">
+  <h1>Xush kelibsiz 🌿</h1>
+  <h2 style="font-size:16px">Bu mening yangi va birinchi saytim 🇺🇿</h2>
+  <div class="glass ad"><span>🏆♟️ Javohir Sindarov g'alabasi hammamizning quvonchimiz! 🇺🇿🎉 Ona yurtimiz bilan faxrlanamiz! ✨</span></div>
+  <p class="glass" style="margin-top:10px">🕒 <b id="soat"></b> &nbsp;|&nbsp; <span id="salom"></span></p>
+  <div id="tabs"></div>
+  <div class="glass" id="box">Raqamni tanlang 👆</div>
+</div>
+
+<div class="glass foot">👤 Sayt egasi: <b>Abduganiyev Davlatbek Azamovich</b></div>
+
+<script>
+let T,T2;
+const r=n=>Math.floor(Math.random()*n)+1;
+const G={};
+const tabs=document.getElementById("tabs"), box=document.getElementById("box");
+
+// Kun / tun
+function kt(){
+ const n=document.body.classList.toggle("night");
+ mode.textContent=n?"☀️":"🌙";
+}
+// Soat va salom
+function yang(){
+ const d=new Date(),h=d.getHours();
+ soat.textContent=d.toLocaleTimeString();
+ salom.textContent=h<5?"Xayrli tun 🌌":h<12?"Xayrli tong ☀️":h<18?"Xayrli kun 🌤":"Xayrli kech 🌇";
+}
+yang();setInterval(yang,1000);
+if(new Date().getHours()>=19||new Date().getHours()<6)kt();
+
+for(let i=1;i<=9;i++){tabs.innerHTML+=`<button onclick="tab(${i})">${i}</button>`}
+function tab(n){
+ clearInterval(T);clearTimeout(T2);
+ [...tabs.children].forEach((b,i)=>b.classList.toggle("on",i==n-1));
+ G[n]();
+}
+
+G[1]=()=>{let s=r(100);
+ box.innerHTML=`<h3>🔢 Son topish (1-100)</h3><input id="a" type="number"><button id="b">Tekshir</button><p id="o"></p>`;
+ b.onclick=()=>{let x=+a.value;o.textContent=x==s?"🎉 Topding!":x<s?"⬆️ Kattaroq":"⬇️ Kichikroq";if(x==s)s=r(100)}};
+
+G[2]=()=>{const E=["✊","✌️","✋"];
+ box.innerHTML=`<h3>✊ Tosh-qaychi-qog'oz</h3>${E.map(e=>`<button class="cell" style="width:80px">${e}</button>`).join("")}<p id="o"></p>`;
+ box.querySelectorAll(".cell").forEach((b,i)=>b.onclick=()=>{const c=r(3)-1;
+  const t=c==i?"Durang":c==(i+1)%3?"Yutding 🎉":"Yutqazding 😅";
+  o.textContent=`Sen ${E[i]} | Kompyuter ${E[c]} → ${t}`})};
+
+G[3]=()=>{let n=0,t=5,on=0;
+ box.innerHTML=`<h3>⚡ Tez bos (5 soniya)</h3><button id="k" style="font-size:42px">👆</button><p id="o">Bosishni boshlang!</p>`;
+ k.onclick=()=>{if(!on){on=1;T=setInterval(()=>{t--;if(t<=0){clearInterval(T);k.disabled=true;o.textContent=`⏱ Tugadi: ${n} marta! (qayta: 3 ni bosing)`}},1000)}
+  n++;if(t>0)o.textContent=`${n} marta | ${t} s`}};
+
+G[4]=()=>{let c=[..."🍎🍌🍇🍒"].flatMap(x=>[x,x]).sort(()=>Math.random()-.5),f=null,lock=0,m=0;
+ box.innerHTML=`<h3>🧠 Xotira kartalari</h3><div class="grid4">${c.map(()=>`<button class="cell">❓</button>`).join("")}</div><p id="o"></p>`;
+ const bs=box.querySelectorAll(".cell");
+ bs.forEach((b,i)=>b.onclick=()=>{if(lock||b.textContent!="❓")return;b.textContent=c[i];
+  if(f==null){f=i;return}
+  if(c[f]==c[i]){f=null;if(++m==4)o.textContent="🎉 Hammasini topding!"}
+  else{lock=1;const p=f;f=null;setTimeout(()=>{bs[p].textContent=b.textContent="❓";lock=0},700)}})};
+
+G[5]=()=>{let d=Array(9).fill(""),end=0;
+ const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+ const win=p=>L.some(l=>l.every(i=>d[i]==p));
+ box.innerHTML=`<h3>❌⭕ XO (sen: X)</h3><div class="grid3">${d.map(()=>`<button class="cell"></button>`).join("")}</div><p id="o"></p>`;
+ const bs=box.querySelectorAll(".cell");
+ bs.forEach((b,i)=>b.onclick=()=>{if(end||d[i])return;d[i]="X";b.textContent="X";
+  if(win("X")){o.textContent="🎉 Yutding!";end=1;return}
+  const e=d.map((v,k)=>v?-1:k).filter(k=>k>=0);
+  if(!e.length){o.textContent="Durang";end=1;return}
+  const c=e[Math.floor(Math.random()*e.length)];d[c]="O";bs[c].textContent="O";
+  if(win("O")){o.textContent="😅 Yutqazding";end=1}})};
+
+G[6]=()=>{let x,y,s=0;
+ const yangi=()=>{x=r(20);y=r(20);q.textContent=`${x} + ${y} = ?`;a.value=""};
+ box.innerHTML=`<h3>➕ Matematika</h3><h2 id="q"></h2><input id="a" type="number"><button id="b">OK</button><p id="o"></p>`;
+ yangi();
+ b.onclick=()=>{if(+a.value==x+y){s++;o.textContent="✅ Ball: "+s}else o.textContent=`❌ To'g'ri javob: ${x+y} | Ball: ${s}`;yangi()}};
+
+G[7]=()=>{let st=0,state=0;
+ box.innerHTML=`<h3>🚦 Reaksiya testi</h3><button id="k" style="width:200px;height:100px">Boshlash</button><p id="o">Yashil bo'lganda tez bos!</p>`;
+ k.onclick=()=>{
+  if(state==0){state=1;k.textContent="Kuting...";k.style.background="rgba(255,60,60,.6)";
+   T2=setTimeout(()=>{state=2;st=Date.now();k.textContent="BOS!";k.style.background="rgba(60,220,90,.7)"},1000+r(2000))}
+  else if(state==1){clearTimeout(T2);state=0;k.textContent="Erta bosding! Qayta";k.style.background=""}
+  else{o.textContent=`⏱ ${Date.now()-st} ms`;state=0;k.textContent="Qayta o'ynash";k.style.background=""}}};
+
+G[8]=()=>{let s=0,n=0,cur=-1;
+ box.innerHTML=`<h3>🐹 Kalamushni ushla</h3><p id="o">0 ball</p><div class="grid3">${[...Array(9)].map(()=>`<button class="cell"></button>`).join("")}</div>`;
+ const bs=box.querySelectorAll(".cell");
+ T=setInterval(()=>{
+  if(++n>21){clearInterval(T);o.textContent=`Tugadi: ${s} ball (qayta: 8 ni bosing)`;bs.forEach(x=>x.textContent="");return}
+  if(cur>=0)bs[cur].textContent="";cur=r(9)-1;bs[cur].textContent="🐹"},700);
+ bs.forEach((b,i)=>b.onclick=()=>{if(i==cur&&b.textContent=="🐹"){s++;b.textContent="💥";cur=-1;o.textContent=s+" ball"}})};
+
+// 9: Blogerni rasmdan top
+// DIQQAT: n = bloger ismi, f = rasm fayl nomi (HTML bilan bir papkada tursin)
+const BLOG=[
+ {n:"Bloger 1",f:"b1.jpg"},
+ {n:"Bloger 2",f:"b2.jpg"},
+ {n:"Bloger 3",f:"b3.jpg"},
+ {n:"Bloger 4",f:"b4.jpg"},
+ {n:"Bloger 5",f:"b5.jpg"}
+];
+G[9]=()=>{let s=0,q=0,cur;
+ const yangi=()=>{
+  cur=BLOG[Math.floor(Math.random()*BLOG.length)];
+  const ops=[cur,...BLOG.filter(x=>x!=cur).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
+  box.innerHTML=`<h3>📸 Blogerni top!</h3>
+   <img id="bimg" src="${cur.f}" alt="" onerror="this.alt='👤 Rasm topilmadi: ${cur.f}'">
+   ${ops.map(x=>`<button class="opt">${x.n}</button>`).join("")}
+   <p id="o">Ball: ${s}/${q}</p>`;
+  box.querySelectorAll(".opt").forEach((b,i)=>b.onclick=()=>{
+   q++;if(ops[i]==cur){s++;o.textContent=`✅ To'g'ri! Ball: ${s}/${q}`}
+   else o.textContent=`❌ Bu ${cur.n} edi. Ball: ${s}/${q}`;
+   setTimeout(yangi,1200)});
+ };
+ yangi()};
+</script>
+</body>
+</html>
