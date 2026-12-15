@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="uz">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>x7coowme</title>
+<title>Davlatbek Abduganiyev | x7coowme</title>
+<meta name="description" content="Davlatbek Abduganiyevning shaxsiy sayti: O'zbekiston haqida viktorina, musiqa, kun va tun rejimi.">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:#0b2a33;
@@ -11,55 +12,44 @@ body{margin:0;min-height:100vh;font-family:system-ui,sans-serif;color:#0b2a33;
 body.night{background:linear-gradient(#050a24,#1b2a5e 60%,#2a4a6a) fixed;color:#eaf3ff}
 #scene{position:fixed;inset:0;transition:filter .8s;z-index:0}
 body.night #scene{filter:brightness(.4) saturate(.8)}
-.sun{position:fixed;top:7vh;right:10vw;width:70px;height:70px;border-radius:50%;
- background:#fff3a0;box-shadow:0 0 60px 25px #ffe86b;transition:.8s;z-index:0}
+.sun{position:fixed;top:7vh;right:10vw;width:70px;height:70px;border-radius:50%;background:#fff3a0;box-shadow:0 0 60px 25px #ffe86b;transition:.8s}
 body.night .sun{background:#f4f6ff;box-shadow:0 0 40px 12px #b9c8ff,inset -14px -6px 0 #cfd8ff}
 #stars{position:fixed;inset:0;opacity:0;transition:opacity .8s;z-index:0;
- background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),
- radial-gradient(2px 2px at 90px 80px,#fff,transparent),
- radial-gradient(1.5px 1.5px at 160px 40px,#fff,transparent),
- radial-gradient(2px 2px at 60px 140px,#fff,transparent),
- radial-gradient(1.5px 1.5px at 130px 120px,#fff,transparent);
+ background-image:radial-gradient(2px 2px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 80px,#fff,transparent),radial-gradient(1.5px 1.5px at 160px 40px,#fff,transparent),radial-gradient(2px 2px at 60px 140px,#fff,transparent);
  background-size:200px 180px}
 body.night #stars{opacity:1}
 .cloud{position:fixed;font-size:60px;animation:suz 40s linear infinite}
 @keyframes suz{from{left:-20vw}to{left:110vw}}
-.m{position:fixed;bottom:22vh;clip-path:polygon(50% 0,100% 100%,0 100%);
- background:linear-gradient(#fff 0 15%,#6f8fa8 15%,#4c6a85)}
+.m{position:fixed;bottom:22vh;clip-path:polygon(50% 0,100% 100%,0 100%);background:linear-gradient(#fff 0 15%,#6f8fa8 15%,#4c6a85)}
 .hill{position:fixed;bottom:-12vh;width:140vw;height:40vh;border-radius:50% 50% 0 0}
 .trees{position:fixed;bottom:2vh;width:100%;display:flex;justify-content:space-around;font-size:46px}
-.wrap{position:relative;z-index:2;max-width:520px;margin:auto;padding:16px 16px 90px}
-.glass,button,input{background:rgba(255,255,255,.28);
- backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);
- border:1px solid rgba(255,255,255,.7);border-radius:22px;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 28px rgba(0,60,80,.2);
- color:inherit;font-size:16px;outline:none}
-body.night .glass,body.night button,body.night input{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
-button,input{padding:12px 20px;margin:4px}
-button{transition:transform .15s;cursor:pointer}
-button:active{transform:scale(.92)}
+#fxc{position:fixed;inset:0;z-index:1;pointer-events:none}
+.wrap{position:relative;z-index:2;max-width:520px;margin:auto;padding:70px 16px 90px}
+.glass,button,select{background:rgba(255,255,255,.28);backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);
+ border:1px solid rgba(255,255,255,.7);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 8px 28px rgba(0,60,80,.2);color:inherit;font-size:16px;outline:none}
+body.night .glass,body.night button,body.night select{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3)}
+button,select{padding:12px 20px;margin:4px;cursor:pointer}
+button{transition:transform .15s}button:active{transform:scale(.92)}
+select option{color:#000}
 .glass{padding:16px;margin-top:14px;text-align:center}
-#tabs{display:flex;flex-wrap:wrap;justify-content:center}
-#tabs button{width:48px;height:48px;padding:0;font-weight:700;font-size:17px;border-radius:50%}
-#tabs button.on{background:rgba(255,255,255,.7);color:#0b2a33}
-.grid3,.grid4{display:grid;gap:6px;margin:auto;max-width:300px}
-.grid3{grid-template-columns:repeat(3,1fr)}
-.grid4{grid-template-columns:repeat(4,1fr)}
-.cell{height:70px;font-size:30px;margin:0;padding:0}
 h1,h2{text-align:center;margin:8px 0}
-.ad{overflow:hidden;white-space:nowrap;padding:10px 0;margin-top:10px;border-radius:18px}
+#top{position:fixed;top:10px;left:10px;right:10px;z-index:5;display:flex;gap:8px}
+#top button{width:48px;height:48px;padding:0;margin:0;border-radius:50%;font-size:18px;font-weight:700}
+.ad{overflow:hidden;white-space:nowrap;padding:10px 0}
 .ad span{display:inline-block;padding-left:100%;animation:yur 14s linear infinite;font-weight:700}
 @keyframes yur{to{transform:translateX(-100%)}}
-#mode{position:fixed;top:12px;left:12px;z-index:5;width:50px;height:50px;padding:0;font-size:24px;border-radius:50%}
-.foot{position:fixed;bottom:0;left:0;right:0;z-index:3;text-align:center;padding:10px;font-size:14px;
- border-radius:20px 20px 0 0;margin:0 8px}
-#bimg{width:100%;max-width:260px;height:220px;object-fit:cover;border-radius:18px;
- background:rgba(255,255,255,.3);margin-bottom:8px}
+.soc a{display:inline-block;text-decoration:none;color:inherit;padding:12px 18px;margin:4px;border-radius:22px;font-weight:700;
+ background:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.7)}
 .opt{display:block;width:100%;margin:6px 0}
+.foot{position:fixed;bottom:0;left:0;right:0;z-index:3;margin:0 8px;border-radius:20px 20px 0 0;padding:10px;font-size:14px}
 </style>
 </head>
 <body>
-<button id="mode" onclick="kt()">🌙</button>
+<div id="top">
+ <button onclick="kt()" id="mode">🌙</button>
+ <button onclick="til()" id="lb">EN</button>
+ <button onclick="fxb()" id="fb">✨</button>
+</div>
 <div id="stars"></div>
 <div id="scene">
  <div class="sun"></div>
@@ -71,125 +61,133 @@ h1,h2{text-align:center;margin:8px 0}
  <div class="hill" style="left:10vw;bottom:-18vh;background:linear-gradient(#5cb84a,#2f8a35)"></div>
  <div class="trees"><span>🌲</span><span>🌳</span><span>🌲</span><span>🌳</span><span>🌲</span></div>
 </div>
+<canvas id="fxc"></canvas>
 
 <div class="wrap">
-  <h1>Xush kelibsiz 🌿</h1>
-  <h2 style="font-size:16px">Bu mening yangi va birinchi saytim 🇺🇿</h2>
-  <div class="glass ad"><span>🏆♟️ Javohir Sindarov g'alabasi hammamizning quvonchimiz! 🇺🇿🎉 Ona yurtimiz bilan faxrlanamiz! ✨</span></div>
-  <p class="glass" style="margin-top:10px">🕒 <b id="soat"></b> &nbsp;|&nbsp; <span id="salom"></span></p>
-  <div id="tabs"></div>
-  <div class="glass" id="box">Raqamni tanlang 👆</div>
+ <h1 data-t="title"></h1>
+ <h2 style="font-size:16px" data-t="sub"></h2>
+ <div class="glass ad"><span data-t="ad"></span></div>
+ <p class="glass">🕒 <b id="soat"></b> | <span id="salom"></span></p>
+
+ <div class="glass soc">
+  <div data-t="follow"></div>
+  <a href="https://instagram.com/x7cowme" target="_blank" rel="noopener">📸 Instagram</a>
+  <a href="https://t.me/x7coowme" target="_blank" rel="noopener">✈️ Telegram</a>
+ </div>
+
+ <div class="glass">
+  <h3 data-t="music"></h3>
+  <select id="sel"></select>
+  <button id="mp" onclick="pl()">▶️</button>
+  <p id="mm" style="font-size:13px;margin:4px"></p>
+ </div>
+
+ <div class="glass">
+  <h3 data-t="quiz"></h3>
+  <p>🏆 <span data-t="best"></span>: <b id="rekord">0</b></p>
+  <div id="qbox"><button onclick="go()" data-t="start"></button></div>
+ </div>
 </div>
 
-<div class="glass foot">👤 Sayt egasi: <b>Abduganiyev Davlatbek Azamovich</b></div>
+<div class="glass foot">👤 <span data-t="owner"></span> <b>Abduganiyev Davlatbek Azamovich</b></div>
 
 <script>
-let T,T2;
-const r=n=>Math.floor(Math.random()*n)+1;
-const G={};
-const tabs=document.getElementById("tabs"), box=document.getElementById("box");
+function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+let lg=ld("lg")||"uz",rec=+ld("rek")||0,Qs=[],qi=0,sc=0,lock=0;
 
-// Kun / tun
-function kt(){
- const n=document.body.classList.toggle("night");
- mode.textContent=n?"☀️":"🌙";
-}
-// Soat va salom
-function yang(){
- const d=new Date(),h=d.getHours();
- soat.textContent=d.toLocaleTimeString();
- salom.textContent=h<5?"Xayrli tun 🌌":h<12?"Xayrli tong ☀️":h<18?"Xayrli kun 🌤":"Xayrli kech 🌇";
-}
-yang();setInterval(yang,1000);
-if(new Date().getHours()>=19||new Date().getHours()<6)kt();
+const D={
+uz:{title:"Xush kelibsiz 🌿",sub:"Bu mening yangi va birinchi saytim 🇺🇿",
+ ad:"🏆♟️ Javohir Sindarov g'alabasi hammamizning quvonchimiz! 🇺🇿🎉 Ona yurtimiz bilan faxrlanamiz! ✨",
+ follow:"Meni kuzating 👇",music:"🎵 Musiqa",quiz:"🇺🇿 O'zbekiston haqida viktorina",best:"Rekord",start:"Boshlash",
+ owner:"Sayt egasi:",score:"Ball",done:"Natija",again:"Qayta o'ynash",perfect:"🎉 Ajoyib! Hammasi to'g'ri!",
+ nofile:"Musiqa fayli topilmadi. Uni GitHub'ga yuklang.",
+ g:["Xayrli tun 🌌","Xayrli tong ☀️","Xayrli kun 🌤","Xayrli kech 🌇"]},
+en:{title:"Welcome 🌿",sub:"This is my new and first website 🇺🇿",
+ ad:"🏆♟️ Javokhir Sindarov's victory is a joy for all of us! 🇺🇿🎉 We are proud of our homeland! ✨",
+ follow:"Follow me 👇",music:"🎵 Music",quiz:"🇺🇿 Quiz about Uzbekistan",best:"Record",start:"Start",
+ owner:"Website owner:",score:"Score",done:"Result",again:"Play again",perfect:"🎉 Amazing! All correct!",
+ nofile:"Music file not found. Upload it to GitHub.",
+ g:["Good night 🌌","Good morning ☀️","Good afternoon 🌤","Good evening 🌇"]}
+};
 
-for(let i=1;i<=9;i++){tabs.innerHTML+=`<button onclick="tab(${i})">${i}</button>`}
-function tab(n){
- clearInterval(T);clearTimeout(T2);
- [...tabs.children].forEach((b,i)=>b.classList.toggle("on",i==n-1));
- G[n]();
-}
-
-G[1]=()=>{let s=r(100);
- box.innerHTML=`<h3>🔢 Son topish (1-100)</h3><input id="a" type="number"><button id="b">Tekshir</button><p id="o"></p>`;
- b.onclick=()=>{let x=+a.value;o.textContent=x==s?"🎉 Topding!":x<s?"⬆️ Kattaroq":"⬇️ Kichikroq";if(x==s)s=r(100)}};
-
-G[2]=()=>{const E=["✊","✌️","✋"];
- box.innerHTML=`<h3>✊ Tosh-qaychi-qog'oz</h3>${E.map(e=>`<button class="cell" style="width:80px">${e}</button>`).join("")}<p id="o"></p>`;
- box.querySelectorAll(".cell").forEach((b,i)=>b.onclick=()=>{const c=r(3)-1;
-  const t=c==i?"Durang":c==(i+1)%3?"Yutding 🎉":"Yutqazding 😅";
-  o.textContent=`Sen ${E[i]} | Kompyuter ${E[c]} → ${t}`})};
-
-G[3]=()=>{let n=0,t=5,on=0;
- box.innerHTML=`<h3>⚡ Tez bos (5 soniya)</h3><button id="k" style="font-size:42px">👆</button><p id="o">Bosishni boshlang!</p>`;
- k.onclick=()=>{if(!on){on=1;T=setInterval(()=>{t--;if(t<=0){clearInterval(T);k.disabled=true;o.textContent=`⏱ Tugadi: ${n} marta! (qayta: 3 ni bosing)`}},1000)}
-  n++;if(t>0)o.textContent=`${n} marta | ${t} s`}};
-
-G[4]=()=>{let c=[..."🍎🍌🍇🍒"].flatMap(x=>[x,x]).sort(()=>Math.random()-.5),f=null,lock=0,m=0;
- box.innerHTML=`<h3>🧠 Xotira kartalari</h3><div class="grid4">${c.map(()=>`<button class="cell">❓</button>`).join("")}</div><p id="o"></p>`;
- const bs=box.querySelectorAll(".cell");
- bs.forEach((b,i)=>b.onclick=()=>{if(lock||b.textContent!="❓")return;b.textContent=c[i];
-  if(f==null){f=i;return}
-  if(c[f]==c[i]){f=null;if(++m==4)o.textContent="🎉 Hammasini topding!"}
-  else{lock=1;const p=f;f=null;setTimeout(()=>{bs[p].textContent=b.textContent="❓";lock=0},700)}})};
-
-G[5]=()=>{let d=Array(9).fill(""),end=0;
- const L=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
- const win=p=>L.some(l=>l.every(i=>d[i]==p));
- box.innerHTML=`<h3>❌⭕ XO (sen: X)</h3><div class="grid3">${d.map(()=>`<button class="cell"></button>`).join("")}</div><p id="o"></p>`;
- const bs=box.querySelectorAll(".cell");
- bs.forEach((b,i)=>b.onclick=()=>{if(end||d[i])return;d[i]="X";b.textContent="X";
-  if(win("X")){o.textContent="🎉 Yutding!";end=1;return}
-  const e=d.map((v,k)=>v?-1:k).filter(k=>k>=0);
-  if(!e.length){o.textContent="Durang";end=1;return}
-  const c=e[Math.floor(Math.random()*e.length)];d[c]="O";bs[c].textContent="O";
-  if(win("O")){o.textContent="😅 Yutqazding";end=1}})};
-
-G[6]=()=>{let x,y,s=0;
- const yangi=()=>{x=r(20);y=r(20);q.textContent=`${x} + ${y} = ?`;a.value=""};
- box.innerHTML=`<h3>➕ Matematika</h3><h2 id="q"></h2><input id="a" type="number"><button id="b">OK</button><p id="o"></p>`;
- yangi();
- b.onclick=()=>{if(+a.value==x+y){s++;o.textContent="✅ Ball: "+s}else o.textContent=`❌ To'g'ri javob: ${x+y} | Ball: ${s}`;yangi()}};
-
-G[7]=()=>{let st=0,state=0;
- box.innerHTML=`<h3>🚦 Reaksiya testi</h3><button id="k" style="width:200px;height:100px">Boshlash</button><p id="o">Yashil bo'lganda tez bos!</p>`;
- k.onclick=()=>{
-  if(state==0){state=1;k.textContent="Kuting...";k.style.background="rgba(255,60,60,.6)";
-   T2=setTimeout(()=>{state=2;st=Date.now();k.textContent="BOS!";k.style.background="rgba(60,220,90,.7)"},1000+r(2000))}
-  else if(state==1){clearTimeout(T2);state=0;k.textContent="Erta bosding! Qayta";k.style.background=""}
-  else{o.textContent=`⏱ ${Date.now()-st} ms`;state=0;k.textContent="Qayta o'ynash";k.style.background=""}}};
-
-G[8]=()=>{let s=0,n=0,cur=-1;
- box.innerHTML=`<h3>🐹 Kalamushni ushla</h3><p id="o">0 ball</p><div class="grid3">${[...Array(9)].map(()=>`<button class="cell"></button>`).join("")}</div>`;
- const bs=box.querySelectorAll(".cell");
- T=setInterval(()=>{
-  if(++n>21){clearInterval(T);o.textContent=`Tugadi: ${s} ball (qayta: 8 ni bosing)`;bs.forEach(x=>x.textContent="");return}
-  if(cur>=0)bs[cur].textContent="";cur=r(9)-1;bs[cur].textContent="🐹"},700);
- bs.forEach((b,i)=>b.onclick=()=>{if(i==cur&&b.textContent=="🐹"){s++;b.textContent="💥";cur=-1;o.textContent=s+" ball"}})};
-
-// 9: Blogerni rasmdan top
-// DIQQAT: n = bloger ismi, f = rasm fayl nomi (HTML bilan bir papkada tursin)
-const BLOG=[
- {n:"Bloger 1",f:"b1.jpg"},
- {n:"Bloger 2",f:"b2.jpg"},
- {n:"Bloger 3",f:"b3.jpg"},
- {n:"Bloger 4",f:"b4.jpg"},
- {n:"Bloger 5",f:"b5.jpg"}
+const Q=[
+{uz:["O'zbekiston poytaxti qaysi shahar?",["Samarqand","Toshkent","Buxoro","Xiva"]],en:["What is the capital of Uzbekistan?",["Samarkand","Tashkent","Bukhara","Khiva"]],a:1},
+{uz:["O'zbekiston mustaqillik kuni qachon?",["1 sentyabr","9 may","21 mart","8 dekabr"]],en:["When is Independence Day of Uzbekistan?",["1 September","9 May","21 March","8 December"]],a:0},
+{uz:["Registon maydoni qaysi shaharda?",["Buxoro","Samarqand","Xiva","Namangan"]],en:["In which city is the Registan square?",["Bukhara","Samarkand","Khiva","Namangan"]],a:1},
+{uz:["Mirzo Ulug'bek qaysi sohada mashhur?",["She'riyat","Astronomiya","Sayyohlik","Haykaltaroshlik"]],en:["What is Mirzo Ulugbek famous for?",["Poetry","Astronomy","Travel","Sculpture"]],a:1},
+{uz:["Navro'z bayrami qachon nishonlanadi?",["1 yanvar","21 mart","1 sentyabr","8 mart"]],en:["When is Navruz celebrated?",["1 January","21 March","1 September","8 March"]],a:1},
+{uz:["\"Algoritm\" so'zi qaysi buyuk bobomiz nomidan kelib chiqqan?",["Ibn Sino","Beruniy","Al-Xorazmiy","Navoiy"]],en:["The word \"algorithm\" comes from the name of which scholar?",["Ibn Sina","Beruni","Al-Khwarizmi","Navoi"]],a:2},
+{uz:["O'zbekiston pul birligi nima?",["Tenge","So'm","Manat","Rubl"]],en:["What is the currency of Uzbekistan?",["Tenge","Soum","Manat","Ruble"]],a:1},
+{uz:["\"Xamsa\" asarini kim yozgan?",["Bobur","Beruniy","Amir Temur","Alisher Navoiy"]],en:["Who wrote the \"Khamsa\"?",["Babur","Beruni","Amir Temur","Alisher Navoi"]],a:3}
 ];
-G[9]=()=>{let s=0,q=0,cur;
- const yangi=()=>{
-  cur=BLOG[Math.floor(Math.random()*BLOG.length)];
-  const ops=[cur,...BLOG.filter(x=>x!=cur).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);
-  box.innerHTML=`<h3>📸 Blogerni top!</h3>
-   <img id="bimg" src="${cur.f}" alt="" onerror="this.alt='👤 Rasm topilmadi: ${cur.f}'">
-   ${ops.map(x=>`<button class="opt">${x.n}</button>`).join("")}
-   <p id="o">Ball: ${s}/${q}</p>`;
-  box.querySelectorAll(".opt").forEach((b,i)=>b.onclick=()=>{
-   q++;if(ops[i]==cur){s++;o.textContent=`✅ To'g'ri! Ball: ${s}/${q}`}
-   else o.textContent=`❌ Bu ${cur.n} edi. Ball: ${s}/${q}`;
-   setTimeout(yangi,1200)});
- };
- yangi()};
+
+function tr(){
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=D[lg][e.dataset.t]);
+ rekord.textContent=rec;lb.textContent=lg=="uz"?"EN":"UZ";document.documentElement.lang=lg;
+ mm.textContent="";yang();if(Qs.length)show();
+}
+function til(){lg=lg=="uz"?"en":"uz";sv("lg",lg);tr()}
+
+function kt(){const n=document.body.classList.toggle("night");mode.textContent=n?"☀️":"🌙"}
+const H=new Date().getHours();if(H>=19||H<6)kt();
+
+function yang(){const d=new Date(),h=d.getHours();
+ soat.textContent=d.toLocaleTimeString();
+ salom.textContent=D[lg].g[h<5?0:h<12?1:h<18?2:3];}
+setInterval(yang,1000);
+
+let fx=0,P=[];const cv=fxc,cx=cv.getContext("2d");
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();onresize=rs;
+function fxb(){fx=(fx+1)%3;P=[];fb.textContent=["✨","🌧","❄️"][fx]}
+function loop(){
+ cx.clearRect(0,0,cv.width,cv.height);
+ if(fx){
+  if(P.length<(fx==1?150:100))P.push({x:Math.random()*cv.width,y:-10,v:fx==1?10+Math.random()*6:1+Math.random()*2,s:Math.random()*3+1});
+  cx.strokeStyle="rgba(180,210,255,.7)";cx.fillStyle="rgba(255,255,255,.9)";
+  P.forEach(p=>{
+   if(fx==1){cx.beginPath();cx.moveTo(p.x,p.y);cx.lineTo(p.x-2,p.y+12);cx.stroke();p.x-=.4}
+   else{cx.beginPath();cx.arc(p.x,p.y,p.s,0,6.28);cx.fill();p.x+=Math.sin(p.y/30)*.8}
+   p.y+=p.v;if(p.y>cv.height){p.y=-10;p.x=Math.random()*cv.width}
+  });
+ }
+ requestAnimationFrame(loop);
+}
+loop();
+
+// Musiqa: succession.mp3 fayli index.html yonida turishi kerak
+const TR=[["🎬 Succession","succession.mp3"]];
+TR.forEach((t,i)=>sel.innerHTML+=`<option value="${i}">${t[0]}</option>`);
+const au=new Audio();au.loop=true;
+au.onerror=()=>{mm.textContent=D[lg].nofile;mp.textContent="▶️"};
+function pl(){
+ if(au.paused){if(!au.src)au.src=TR[sel.value][1];au.play().catch(()=>{});mp.textContent="⏸"}
+ else{au.pause();mp.textContent="▶️"}
+}
+sel.onchange=()=>{mm.textContent="";au.src=TR[sel.value][1];au.play().catch(()=>{});mp.textContent="⏸"};
+
+function go(){Qs=[...Q].sort(()=>Math.random()-.5);qi=0;sc=0;lock=0;show()}
+function show(){
+ const t=D[lg];
+ if(qi>=Qs.length){
+  if(sc>rec){rec=sc;sv("rek",rec)}
+  rekord.textContent=rec;
+  qbox.innerHTML=`<h3>${t.done}: ${sc}/${Qs.length}</h3><p>${sc==Qs.length?t.perfect:""}</p><button onclick="go()">${t.again}</button>`;
+  return;
+ }
+ const [q,o]=Qs[qi][lg];
+ qbox.innerHTML=`<p>${qi+1}/${Qs.length} · ${t.score}: ${sc}</p><h3>${q}</h3>`+
+  o.map((x,i)=>`<button class="opt" onclick="pick(${i})">${x}</button>`).join("");
+}
+function pick(i){
+ if(lock)return;lock=1;
+ const b=qbox.querySelectorAll(".opt"),a=Qs[qi].a;
+ b[a].style.background="rgba(60,220,90,.6)";
+ if(i==a)sc++;else b[i].style.background="rgba(255,60,60,.5)";
+ setTimeout(()=>{qi++;lock=0;show()},1000);
+}
+
+tr();
 </script>
 </body>
-</html>
+   </html>
